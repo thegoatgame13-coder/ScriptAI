@@ -1,5 +1,10 @@
 # 🚀 ScriptAI — Multi-Agent AI Development Studio
 
+![Version](https://img.shields.io/badge/version-1.0.0-38bdf8?style=for-the-badge)
+![License](https://img.shields.io/badge/license-MIT-fbbf24?style=for-the-badge)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Web%20%7C%20Mobile-a855f7?style=for-the-badge)
+![AI](https://img.shields.io/badge/AI-Groq%20Multi--Agent-00ff88?style=for-the-badge)
+
 **ScriptAI** is a next-generation Liquid Glass development environment that orchestrates **three specialized AI agents** (**Creator**, **Writer**, and **Operator**) to turn ideas into verified, runnable software.
 
 ## ✨ Key Features
