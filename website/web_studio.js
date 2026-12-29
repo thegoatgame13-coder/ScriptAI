@@ -46,7 +46,7 @@ async function askAI(m, ov) {
   if (!q) return;
   if (inp && ov === undefined) inp.value = "";
   addMsg(m, "user", q);
-  
+  if (!st.apiKey) { addMsg(m, "ai", "Inserisci la tua API Key Groq nelle Impostazioni."); return; }
 
   document.getElementById("logo-spin")?.classList.add("thinking");
   let cm="openai/gpt-oss-120b";try{const mr=await fetch(GROQ_MODS,{headers:{Authorization:"Bearer "+st.apiKey.trim()}});const md=await mr.json();if(md.data){const valid=md.data.map(x=>x.id).filter(i=>!/orpheus|whisper|guard|tts|playai|distil|compound/i.test(i));if(valid.length)cm=valid[0];}}catch(e){}
@@ -60,7 +60,7 @@ async function askAI(m, ov) {
   try {
     const r = await fetch(GROQ_CHAT, {
       method: "POST",
-      headers: {  "Content-Type": "application/json" },
+      headers: { Authorization: "Bearer " + st.apiKey.trim(), "Content-Type": "application/json" },
       body: JSON.stringify({ model: cm, messages: [{ role: "system", content: sys }, { role: "user", content: q }], temperature: m === "writer" ? 0.2 : 0.5, max_tokens: 4096})
     });
     const d = await r.json();
